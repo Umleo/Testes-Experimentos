@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/amplitudejs@5.3.2/dist/amplitude.min.js"></script>
+</head>
+<body>
+  <button class="amplitude-play">PLAY</button>
+</body>
+<script>
+  Amplitude.init({
+		songs: [
+			{
+				"name": "teste",
+				"artist": "Chorão",
+				"album": "Album Name",
+				"url": "teste.mp3",
+				"cover_art_url": "/cover/art/url.jpg"
+			}
+		]
+	});
+</script>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "pagina-estatica",
+  "version": "1.0.0",
+  "description": "Página estática com Node.js e Tailwind CSS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

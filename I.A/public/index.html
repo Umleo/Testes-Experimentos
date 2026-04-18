@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Inicial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <!-- Menu Lateral -->
+    <div id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-gradient-to-b from-slate-900 to-slate-800 text-white transform -translate-x-full transition-transform duration-300 z-50 shadow-lg">
+        <div class="p-8">
+            <h2 class="text-2xl font-bold mb-8">Menu</h2>
+            <nav class="space-y-4">
+                <div class="dropdown">
+                    <button id="dropdownBtn" class="w-full flex items-center justify-between text-gray-300 hover:text-white transition-colors duration-200 text-lg focus:outline-none">
+                        <span>Início</span>
+                        <svg id="dropdownArrow" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </button>
+                    <div id="dropdownMenu" class="hidden pl-4 mt-2 space-y-2">
+                        <a href="#" class="block text-gray-400 hover:text-white transition-colors duration-200">Teste</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Overlay do Menu -->
+    <div id="overlay" class="fixed inset-0 bg-black opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+
+    <!-- Conteúdo Principal -->
+    <div class="min-h-screen flex flex-col">
+        <!-- Header com Menu Icon -->
+        <header class="flex items-center justify-between p-6">
+            <button id="menuBtn" class="relative w-10 h-10 focus:outline-none group">
+                <svg class="w-8 h-8 text-slate-900 transition-colors duration-200 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Conteúdo Central -->
+        <main class="flex-1 flex items-center justify-center">
+            <button id="startBtn" class="btn-iniciar">
+                INICIAR
+            </button>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

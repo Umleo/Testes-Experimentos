@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body>
+
+    <style>
+
+        #tela_de_bloqueio{
+            background-color: aqua;
+        }
+
+    </style>
+
+    <div id="tela_de_bloqueio" class="container text-center">
+        <div class="row">
+            <div class="col">
+                <h1 id="insira_senha" class="text-center">Insira a senha:</h1>
+                <h1 id="senha_incorreta"></h1>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="d-flex justify-content-center">
+                    <div class="input-group-prepend">
+                        <button class="btn btn-primary" type="button" id="botao">Button</button>
+                    </div>
+                    <input id="senha" type="text" class="form-control w-25" placeholder="" aria-label="Example text with button addon">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="conteudo">
+        <h1 class="text-center">OLÁ MUNDO!</h1>
+    </div>
+
+    <script>
+        /*********** CONFIG ***********/
+        const SENHA = "123"; // senha fixa
+        /******************************/
+
+        const overlay = document.getElementById("tela_de_bloqueio"); // tela de bloqueio
+        const content = document.getElementById("conteudo");   // conteúdo protegido
+        const pwdInput = document.getElementById("senha");      // campo de senha
+        const btn = document.getElementById("botao");           // botão de entrar
+        const msg = document.getElementById("senha_incorreta");           // opcional: mensagens
+        const insira_senha = document.getElementById("insira_senha");
+
+        function desbloqueia() {
+        overlay.style.display = "none";
+        content.style.display = "block"; // ou adicionar uma classe "visible"
+        }
+
+        function bloqueia() {
+        content.style.display = "none";
+        }
+
+        function tryPassword() {
+        const input = pwdInput.value;
+        if (input === SENHA) {
+            desbloqueia();
+        }else{
+            insira_senha.style.display = "none";
+            msg.style.display = "block";
+            msg.innerHTML = "Senha incorreta.";
+            setTimeout(() => (
+                insira_senha.style.display = "block",
+                msg.style.display = "none"
+            ), 2500);
+        }
+        pwdInput.value = "";
+        pwdInput.focus();
+        }
+
+        // Inicializa
+        bloqueia();
+
+        // Eventos
+        btn.addEventListener("click", tryPassword);
+        pwdInput.addEventListener("keydown", (enter) => {
+        if (enter.key === "Enter") tryPassword();
+        });
+
+    </script>
+</body>
+</html>
